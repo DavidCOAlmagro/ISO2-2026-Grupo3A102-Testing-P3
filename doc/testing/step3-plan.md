@@ -115,3 +115,22 @@ Each row fixes the other three inputs to expose the boundary through the public 
 1. Implement 43 TC, 22 MCDC, 12 EG and 7 BV methods. Put EG-06 and EG-07 in IrrigationConsoleTest and the other 82 in GreenhouseConditionsTest, in the corresponding packages under src/test/java.
 2. Set the existing JaCoCo haltOnFailure flag to true in pom.xml.
 3. Run mvn -B -ntp clean verify. Check Surefire counts and the JaCoCo line and branch counters. Record any design/code mismatch as D-xx with its inputs, expected value and observed value.
+
+## Console cases added by Pair 2 (coverage, assignment ≥ 80 %)
+
+Each segment separated by `/` is one input line. EOF marks the end of the stream. Each run uses its own input and output streams. The output column lists the required fragments in print order. For CON-10, each accepted spelling gets a fresh run with the other three inputs held constant.
+
+| ID | Input lines | Expected output fragments | Return value | Source |
+|---|---|---|---|---|
+| CON-01 | 15 / 30 / n / 9:30 | `Recommendation: Heavy Watering` | HEAVY_WATERING | README, Run the program (example) |
+| CON-02 | abc / 15 / 30 / n / 9:30 | `is not a number`, then `Recommendation: Heavy Watering` | HEAVY_WATERING | README, Run the program (retry a value) |
+| CON-03 | 15 / 30 / maybe / y / 9:30 | `Answer y or n.`, then `Recommendation: Do Not Water` | DO_NOT_WATER | README, Run the program (retry a value); run() Javadoc |
+| CON-04 | 15 / 30 / n / 24:00 / 9:30 | `is not a time`, then `Recommendation: Heavy Watering` | HEAVY_WATERING | README, Run the program (24:00 and retry) |
+| CON-05 | 101 / 30 / n / 9:30 / 15 / 30 / n / 9:30 | `Invalid data:`, then `Please enter the data again.`, then `Recommendation: Heavy Watering` | HEAVY_WATERING | README, Run the program (out-of-range data); run() Javadoc |
+| CON-06 | EOF before moisture (empty stream) | `No more input` | null | run() and endOfInput() Javadoc |
+| CON-07 | 15 / EOF before temperature | `No more input` | null | run() and endOfInput() Javadoc |
+| CON-08 | 15 / 30 / EOF before rain forecast | `No more input` | null | run() and endOfInput() Javadoc |
+| CON-09 | 15 / 30 / n / EOF before time | `No more input` | null | run() and endOfInput() Javadoc |
+| CON-10 | 15 / 30 / answer / 9:30, with answers `yes`, `YES`, `Y`, `no`, `NO`, `N` | Affirmative: `Recommendation: Do Not Water`. Negative: `Recommendation: Heavy Watering`. | DO_NOT_WATER for affirmative, HEAVY_WATERING for negative | readYesNo() and run() Javadoc |
+
+The [README console section](../../README.md#run-the-program) and [IrrigationConsole Javadoc](../../src/main/java/es/uclm/iso2/irrigation/ui/IrrigationConsole.java) specify the behavior. The literal message fragments above are the Step 3 acceptance criteria supplied by Pair 2.
