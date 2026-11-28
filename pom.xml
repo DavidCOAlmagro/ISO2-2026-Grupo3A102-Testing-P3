@@ -81,7 +81,7 @@
                         </goals>
                         <configuration>
                             <!-- Only a warning until Step 3: Pair 2 sets it to true when the tests are written -->
-                            <haltOnFailure>false</haltOnFailure>
+                            <haltOnFailure>true</haltOnFailure>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>
