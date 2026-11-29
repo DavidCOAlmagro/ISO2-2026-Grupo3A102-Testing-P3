@@ -54,7 +54,7 @@
             </plugin>
 
             <!-- Test coverage: report in target/site/jacoco and a minimum of 80 % of lines (statement, Step 3).
-                 Until Step 3 the check only warns (haltOnFailure false), because the tests are written by Pair 2. -->
+                 Since Step 3 the build fails below that minimum (haltOnFailure true). -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
