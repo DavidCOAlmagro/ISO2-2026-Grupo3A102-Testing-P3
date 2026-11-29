@@ -10,6 +10,12 @@ _Problem 3 (ET.02.04, Irrigation) – Step 2: Test design_
 
 **Specification:** ET.02.04 and [README decisions Q1–Q8](README.md#decisions-on-the-statement)
 
+| Step | Responsible pair |
+|---|---|
+| 1. Program | Pair 3 |
+| 2. Test design | Pair 1 |
+| 3. JUnit tests | Pair 2 |
+
 ---
 
 ## 1. Pseudocode
